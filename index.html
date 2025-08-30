@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenangan Bersamamu - Website Cinta Kita</title>
+    <style>
+        /* Font dan Reset Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Dancing+Script:wght@400;500;600&family=Quicksand:wght@300;400;500&display=swap');
+
+        :root {
+            --pink: #ffdede;
+            --light-pink: #fff5f5;
+            --soft-pink: #ffc2c2;
+            --light-blue: #e6f3ff;
+            --pastel-blue: #b5e0ff;
+            --white: #ffffff;
+            --gold: #ffd700;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-blue) 100%);
+            min-height: 100vh;
+            color: #6b5b95;
+            overflow-x: hidden;
+        }
+
+        /* Header dan Navigasi */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--soft-pink);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #6b5b95;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--soft-pink);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--soft-pink);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 80px auto 0;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 222, 222, 0.8), rgba(181, 224, 255, 0.8));
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '❤';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #6b5b95;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Sections */
+        .section {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--soft-pink);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -30px;
+            font-size: 1.5rem;
+        }
+
+        /* Kenangan Kita - Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .memory-card {
+            background: var(--light-pink);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .memory-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .memory-content {
+            padding: 1.5rem;
+        }
+
+        .memory-date {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        .memory-description {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #6b5b95;
+        }
+
+        /* Catatan Bahagia - Diary */
+        .diary-form {
+            background: var(--light-pink);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .diary-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--soft-pink);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-family: 'Quicksand', sans-serif;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .diary-submit {
+            background: var(--soft-pink);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .diary-submit:hover {
+            background: #ffa8a8;
+        }
+
+        .diary-entries {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .diary-entry {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--soft-pink);
+            box-shadow: var(--shadow);
+        }
+
+        .entry-date {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        .entry-content {
+            line-height: 1.6;
+        }
+
+        /* Pesan Untukmu */
+        .love-messages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, var(--light-pink), var(--light-blue));
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-card::before {
+            content: '💖';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+
+        .message-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .message-date {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-heart {
+            color: var(--soft-pink);
+            font-size: 1.2rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .love-messages {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Decorations */
+        .heart-decoration {
+            position: absolute;
+            font-size: 1.5rem;
+            color: var(--soft-pink);
+            opacity: 0.3;
+            z-index: -1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart Decorations -->
+    <div class="heart-decoration" style="top: 20%; left: 10%;">❤</div>
+    <div class="heart-decoration" style="top: 60%; right: 15%;">❤</div>
+    <div class="heart-decoration" style="top: 30%; right: 25%;">❤</div>
+    <div class="heart-decoration" style="bottom: 20%; left: 20%;">❤</div>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Cinta Kita</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link" data-target="home">Beranda</a></li>
+                <li><a href="#" class="nav-link" data-target="memories">Kenangan Kita</a></li>
+                <li><a href="#" class="nav-link" data-target="diary">Catatan Bahagia</a></li>
+                <li><a href="#" class="nav-link" data-target="messages">Pesan Untukmu</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Kenangan Indah Bersamamu</h1>
+                <p>Setiap momen bersamamu adalah halaman baru dalam buku cinta kita yang penuh warna dan kebahagiaan.</p>
+            </div>
+
+            <div class="love-messages">
+                <div class="message-card">
+                    <p class="message-text">"Dalam setiap detik bersamamu, aku menemukan alasan baru untuk tersenyum."</p>
+                    <span class="message-date">Hari ini</span>
+                </div>
+                <div class="message-card">
+                    <p class="message-text">"Cintaku padamu tumbuh lebih kuat dengan setiap matahari terbit."</p>
+                    <span class="message-date">Selamanya</span>
+                </div>
+                <div class="message-card">
+                    <p class="message-text">"Kamu adalah jawaban dari semua doa yang tidak pernah kuucapkan."</p>
+                    <span class="message-date">Untuk Selamanya</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kenangan Kita Section -->
+        <section id="memories" class="section">
+            <h2 class="section-title">Kenangan Indah Kita</h2>
+            
+            <div class="gallery-grid">
+                <div class="memory-card">
+                    <img src="multimedia/gengaman.jpg" alt="jari fuck" class="memory-image" />
+                    <div class="memory-content">
+                        <div class="memory-date">8 Mei 2025</div>
+                        <p class="memory-description">Kenangan kita berpegangan tangan soswitt.</p>
+                    </div>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="multimedia/siluet.jpg" alt="" class="memory-image" />
+                    <div class="memory-content">
+                        <div class="memory-date">????</div>
+                        <p class="memory-description">Kapan fotbar biar biso aku masukin di sini T_T.</p>
+                    </div>
+        
+    <!-- <div class="memory-card">
+                    <img src="multimedia/IMG-20250705-WA0114.jpg" alt="" class="memory-image" />
+                    <div class="memory-content">
+                        <div class="memory-date">CANTIKKK.........</div>
+                        <p class="memory-description"></p>
+                    </div> -->
+
+
+                <!-- <div class="memory-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ea508fc4-33e5-43c4-8dda-4a53b3092f78.png" alt="Pasangan memeluk erat dengan latar belakang pegunungan dan langit biru cerah" class="memory-image" />
+                    <div class="memory-content">
+                        <div class="memory-date">3 Desember 2023</div>
+                        <p class="memory-description">Perjalanan ke gunung pertama kita. Dinginnya udara tidak sebanding dengan hangatnya pelukanmu.</p>
+                    </div>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3fd6c9e3-74ef-4679-8385-28bd8ea5d419.png" alt="Momen candid tertawa bersama di kafe dengan latar belakang tanaman hias" class="memory-image" />
+                    <div class="memory-content">
+                        <div class="memory-date">20 Januari 2024</div>
+                        <p class="memory-description">Hari ketika kita tertawa hingga perut sakit hanya karena lelucon sederhana. Kebahagiaan sederhana yang berarti.</p>
+                    </div>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2c39904d-0efb-4fac-93ea-08ed259ab87a.png" alt="Pasangan berfoto selfie dengan ekspresi bahagia di taman bunga sakura" class="memory-image" />
+                    <div class="memory-content">
+                        <div class="memory-date">8 Maret 2024</div>
+                        <p class="memory-description">Musim semi pertama kita bersama. Bunga-bunga bermekaran, tapi tidak seindah senyumanmu.</p>
+                    </div>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0105c697-b5d0-4ea5-afc8-611b59b0537b.png" alt="Momen berjalan di bawah payung saat hujan ringan di kota tua" class="memory-image" />
+                    <div class="memory-content">
+                        <div class="memory-date">12 Mei 2024</div>
+                        <p class="memory-description">Hujan yang membawa keberuntungan. Justru karena hujan, kita jadi lebih dekat berbagi payung.</p>
+                    </div>
+                </div>
+            </div> -->
+        </section>
+
+        <!-- Catatan Bahagia Section -->
+        <section id="diary" class="section">
+            <h2 class="section-title">Catatan Bahagia Harian</h2>
+            
+            <div class="diary-form">
+                <textarea class="diary-input" placeholder="Tuliskan momen bahagia hari ini bersamanya..." id="diaryEntry"></textarea>
+                <button class="diary-submit" onclick="addDiaryEntry()">Simpan Kenangan</button>
+            </div>
+            
+            <div class="diary-entries" id="diaryEntries">
+                <div class="diary-entry">
+                    <div class="entry-date">Setiap Hari</div>
+                    <p class="entry-content">Aku selalu merasa bahagia dan senang biso bertemu dengan kamu.</p>
+                </div>
+
+                <div class="diary-entries" id="diaryEntries">
+                <div class="diary-entry">
+                    <div class="entry-date">Catatan</div>
+                    <p class="entry-content">Di pertemuan kito yang keduo ini aku meraso ado hal yang berbeda dan ado hal yang nak aku perbaiki kayak kali ini aku biso buat kamu seneng dan aku jadi lebih biso ngerti kalo kamu itu terlalu gengsi mangkanyo dulu aku sering salah paham karno aku dak paham dengan gengsi kamu tapi sekarang udah beda sekarang aku sedikit demi sedikit udah mulai paham dengan gengsi kamu walaupun emang kurang peka sampe sekarang tapi aku selalu berusaha yang terbaik untuk kamu, sekarang aku jugo sudah berubah untuk memperbaiki diri biar kamu lebih meraso nyaman di deket aku, aku meraso nyaman nian samo kamu aku jugo meraso beruntung dengan ado nyo kamu aku biso merasoin yang namo nyo cewean dan yang buat aku meraso kayak itu cuma kamu karno itu aku meraso Bahagia dan meraso seneng dengan kamu.</p>
+                    <br>
+ 	<p>Tadi kan cerito tentang kebahagiaan aku karna bisa sama kamu sekarang aku ceritoin seberapo cantik kamu pas awal ketemu kamu aku udah meraso kamu itu cantik terus karna ado beberapo hal yang buat kito makin deket aku jadi makin tau kamu itu kayak mano kalo di suruh jelasin aku bakal jelasin kamu itu kayak mano menurut caro pandang aku ke kamu, hmm kamu itu menurut aku kamu itu bocil tingkah kamu jugo lucu random persis bocil nian kamu  itu periang kadang penyanyang dan jugo sering tabkarbit(tabok nyakar nyubit), aku lebih seneng sifat manja kamu ke aku yang kayak bocil yang pengen di perhatiin terus aku jugo pengen manjain kamu terus aku nda tau kenapo tapi aku sesayang itu samo kamu aaa malah jadi makin kangen samo kamu huaaaaa T_T, tapi di balik itu kamu jugo ado cerito sedih yang kamu pendem dewek maka dari itu aku siap jadi tempat nyaman untuk kamu cerito tanpa ado yang harus kamu pendem lagii….</p>
+    <br>
+	<p>Kamu itu bener-bener kayak Rapunzel, putri cantik yang terkurung di rumah dengan semua kegiatan yang buat capek dan kadang jugo buat bosen. Setiap hari kamu harus beberes, gawein gawean rumah yang buat capek, dan sering nda biso kemano-mano. Tapi aku tahu, di dalam ati mungil kamu itu selalu ada rasa penasaran samo dunia luar. Kamu seneng di ajak jalan-jalan, seneng dengan hal random yang buar kamu senyum, dan selalu pengen ngerasoin kebebasan itu.
+Dan jujur, aku pengen biso jadi wong yang nyelametin kamu dari semuo raso bosen itu. Aku pengen nemenin kamu, bantuin beberes biar nda terlalu berat, lalu ngajak kamu jalan-jalan, beliin jajan kesukaan kamu, dan bikin hari-hari kamu jadi lebih ringan. Karena buat aku, kebahagiaanmu itu udah cukup bikin aku ikut bahagia.
+Aku sadar, dapetin hati seorang putri cantik kayak kamu itu dak gampang. Pasti banyak cobaan, banyak rintangan. Tapi aku nda pernah takut. Aku pengen terus jadi wong yang ngusahain buat kamu senyum, bikin kamu merasa dicintai, dan nda pernah ngerasa sendirian.
+Kadang aku ngeraso kito sering dibantu ibu peri, yang bikin kito biso ketemu walau sebentar. Tapi dari hal itu, aku makin yakin kalau kamu adalah wong  yang tepat buat aku. Kamu itu putri cantik yang susah nian didapetin, tapi aku beruntung karna hati kamu milih aku.
+Jadi, biarlah aku jadi pangeranmu. Yang dak cuma dateng buat nyelametin kamu, tapi juga tinggal buat nemenin kamu, bikin kamu bahagia, dan jaga hati kamu sepenuhnya.
+</p>
+                </div>
+
+                <div class="diary-entries" id="diaryEntries">
+                <div class="diary-entry">
+                    <div class="entry-date">Bunga Mawar yang Indah</div>
+                    <p class="entry-content">Kamu tahu ndaa… aku selalu mikir kalau kamu itu kayak bunga mawar. Cantik nian, wangi, dan selalu buat siapo bae yang lihat langsung terpesona. Tapi yang bikin kamu beda dari bunga lain, kamu punyo duri. Dan justru itu yang bikin kamu makin istimewa.</p>
+                    <br>
+<p>Duri itu bikin wong laen dak biso sembarangan pegang kamu, dak biso sembarangan deketin kamu. Dan aku suka itu… karna aku jadi meraso kalau untuk biso deket sama kamu, aku harus bener-bener berjuang. Aku harus hati-hati, sabar, dan tulus. Karna aku tahu, kamu bukan sesewong yang gampang dimiliki begitu aja. Kamu berharga, kamu istimewa, dan aku sador kalau aku harus nunjukin keseriusan aku buat dapetin kamu.</p>
+<br>
+<p>Buat aku, duri kamu itu bukan sesuatu yang nakutin. Malah aku anggep itu sebagai rintangan yang bikin aku lebih semangat. Karna aku percayo, di balik semuo itu ado kamu… sesewong yang cantik, lembut, dan layak aku jaga sepenuh hati. Aku dak pengen ngilangin duri itu sepenuhnya, tapi aku pengen jadi alasan kenapo kamu ngerasa aman dan nyaman. Aku pengen ado di samping kamu, bikin kamu ngeraso kalau semuo luko atau raso takut biso hilang kalau kamu samo aku.</p>
+<br>
+<p>Kenapo harus mawar? Kenapo bukan bunga lain? Karna bunga lain mungkin cantik jugo, tapi gampang buat ado di tangan siapo pun. Mereka dak punya duri yang bikin wong harus berusaha dulu buat biso megangnyo. Sedangkan kamu beda… kamu dak biso dengan mudah digenggam wong lain. Dan aku suka itu. Aku suka karna kamu berbeda. Kamu spesial.</p>
+<br>
+<p>Jadi kalau aku ditanyo kenapo aku milih kamu, jawabannyo sederhana… karna kamu seperti mawar itu. Indah, harum, tapi tetap bikin wong harus berjuang keras untuk benar-benar biso memiliki. Dan aku, dengan sepenuh hati, siap jadi wong itu. Siap ngelewatin semua duri, siap sabar, siap jatuh bangun, asal akhirnya aku biso ado di samping kamu. Karna bagiku, kamu worth it. Kamu segalanya.
+</p>
+                </div>
+
+                <!-- <div class="diary-entry">
+                    <div class="entry-date">Kemarin</div>
+                    <p class="entry-content">Surprise yang kamu berikan membuat hariku cerah. Siapa sangka sepotong kue dan kopi favorit bisa membuat seseorang merasa sangat spesial.</p>
+                </div>
+            </div> -->
+        </section>
+
+        <!-- Pesan Untukmu Section -->
+        <section id="messages" class="section">
+            <h2 class="section-title">Pesan Cinta Untukmu</h2>
+            
+            <div class="love-messages">
+                <div class="message-card">
+                    <p class="message-text">"Terima kasih sudah menjadi cahaya dalam hidupku. Kamu mengajarkanku arti cinta yang sesungguhnya."</p>
+                    <span class="message-date">Selamanya milikmu</span>
+                </div>
+                
+                <div class="message-card">
+                    <p class="message-text">"Aku berjanji akan selalu membuatmu tersenyum, bahkan di hari-hari terberatmu."</p>
+                    <span class="message-date">Janji abadi</span>
+                </div>
+                
+                <div class="message-card">
+                    <p class="message-text">"Setiap pagi kuucap syukur karena memiliki seseorang sepertimu. Kamu adalah anugerah terindah."</p>
+                    <span class="message-date">Dengan cinta</span>
+                </div>
+                
+                <div class="message-card">
+                    <p class="message-text">"Masa depan kita akan penuh dengan petualangan, tawa, dan cinta yang tak pernah pudar."</p>
+                    <span class="message-date">Mimpi kita</span>
+                </div>
+                
+                <div class="message-card">
+                    <p class="message-text">"Di antara 7 miliar orang di dunia, aku bersyukur yang menemukanmu adalah aku."</p>
+                    <span class="message-date">Takdir indah</span>
+                </div>
+                
+                <div class="message-card">
+                    <p class="message-text">"Cintaku padamu seperti bintang di langit - selalu ada, selalu bersinar, meski kadang tak terlihat."</p>
+                    <span class="message-date">Untuk selamanya</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Dibuat dengan <span class="footer-heart">❤</span> untuk seseorang yang sangat spesial</p>
+        <p>Setiap hari bersamamu adalah halaman baru dalam buku cinta kita</p>
+    </footer>
+
+    <!-- Modal for Memory View -->
+    <div class="modal" id="memoryModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <img src="" alt="" id="modalImage" style="width: 100%; border-radius: 10px; margin-bottom: 1rem;">
+            <h3 id="modalDate"></h3>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('data-target');
+                
+                // Hide all sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show target section
+                document.getElementById(target).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Memory Gallery Modal
+        document.querySelectorAll('.memory-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const img = this.querySelector('.memory-image').src;
+                const alt = this.querySelector('.memory-image').alt;
+                const date = this.querySelector('.memory-date').textContent;
+                const description = this.querySelector('.memory-description').textContent;
+                
+                document.getElementById('modalImage').src = img;
+                document.getElementById('modalImage').alt = alt;
+                document.getElementById('modalDate').textContent = date;
+                document.getElementById('modalDescription').textContent = description;
+                
+                document.getElementById('memoryModal').style.display = 'flex';
+            });
+        });
+
+        function closeModal() {
+            document.getElementById('memoryModal').style.display = 'none';
+        }
+
+        // Diary Functionality
+        function addDiaryEntry() {
+            const entryText = document.getElementById('diaryEntry').value.trim();
+            if (entryText) {
+                const today = new Date().toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                const entryHTML = `
+                    <div class="diary-entry">
+                        <div class="entry-date">${today}</div>
+                        <p class="entry-content">${entryText}</p>
+                    </div>
+                `;
+                
+                document.getElementById('diaryEntries').insertAdjacentHTML('afterbegin', entryHTML);
+                document.getElementById('diaryEntry').value = '';
+                
+                // Show success message
+                alert('Kenangan berhasil disimpan! ❤');
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('memoryModal')) {
+                closeModal();
+            }
+        });
+
+        // Add floating hearts effect
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.classList.add('heart-decoration');
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Create floating hearts periodically
+        setInterval(createFloatingHeart, 2000);
+    </script>
+</body>
+</html>
